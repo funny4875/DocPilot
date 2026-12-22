@@ -61,6 +61,7 @@ class App:
             ("公告週知", self.run_named), ("送歸存檔", self.run_named),
             ("點選會辦公文", self.countersign_docs), ("點選第一則會辦公文", self.first_doc),
             ("自動會辦", self.run_named)]):
+            row = row if row <= 2 else row + 2
             button = ttk.Button(actions, text=label)
             button.grid(row=row, column=0, sticky="ew", pady=2)
             self.action_buttons.append(button)
@@ -73,10 +74,10 @@ class App:
                 self.counts[label] = count
             else:
                 button.configure(command=method)
-        ttk.Label(actions, text="公告週知內容").grid(row=7, column=0, sticky="w", pady=(8, 2))
+        ttk.Label(actions, text="公告週知內容").grid(row=3, column=0, sticky="w", pady=(8, 2))
         self.announcement_text = ttk.Entry(actions, width=28)
         self.announcement_text.insert(0, "擬公告週知。")
-        self.announcement_text.grid(row=8, column=0, columnspan=3, sticky="ew", pady=(0, 5))
+        self.announcement_text.grid(row=4, column=0, columnspan=3, sticky="ew", pady=(0, 5))
         self.pin_checkbox = ttk.Checkbutton(actions, text="已輸入 PIN", variable=self.pin_entered)
         self.pin_checkbox.grid(row=9, column=0, sticky="w", pady=2)
         ttk.Button(actions, text="腳本編輯／錄製", command=self.open_editor).grid(row=10, column=0, sticky="ew", pady=5)
