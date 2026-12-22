@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-VERSION = "1.1.5"
+VERSION = "1.1.6"
 RELEASE_API = "https://api.github.com/repos/funny4875/DocPilot/releases/latest"
 
 

@@ -51,10 +51,12 @@ class App:
         self.delete_button.grid(row=3, column=1)
         self.login_button = ttk.Button(frame, text="登入", command=self.login)
         self.login_button.grid(row=3, column=2)
+        ttk.Button(frame, text="查看已儲存帳號與密碼", command=self.show_saved_credentials).grid(
+            row=4, column=0, columnspan=3, sticky="ew", pady=(0, 8))
         self.status = tk.StringVar(value=f"已匯入 {imported} 組帳密，請選擇帳號。" if imported else "請選擇帳號。")
-        ttk.Label(frame, textvariable=self.status, wraplength=340).grid(row=4, column=0, columnspan=3, sticky="w")
+        ttk.Label(frame, textvariable=self.status, wraplength=340).grid(row=5, column=0, columnspan=3, sticky="w")
         actions = ttk.LabelFrame(frame, text="公文操作", padding=8)
-        actions.grid(row=5, column=0, columnspan=3, sticky="ew", pady=8)
+        actions.grid(row=6, column=0, columnspan=3, sticky="ew", pady=8)
         self.counts = {}
         self.action_buttons = []
         for row, (label, method) in enumerate([
@@ -150,6 +152,34 @@ class App:
         self.account.delete(0, tk.END)
         self.account.insert(0, name)
         self.password.delete(0, tk.END)
+
+    def show_saved_credentials(self):
+        name = self.choice.get()
+        if name not in self.accounts:
+            messagebox.showinfo("查看帳密", "請先選擇已儲存的帳號。", parent=self.root)
+            return
+        dialog = tk.Toplevel(self.root)
+        dialog.title("查看已儲存帳號與密碼")
+        dialog.transient(self.root)
+        dialog.resizable(False, False)
+        frame = ttk.Frame(dialog, padding=16)
+        frame.grid(sticky="nsew")
+        ttk.Label(frame, text="帳號").grid(row=0, column=0, sticky="w", pady=4)
+        account = ttk.Entry(frame, width=32)
+        account.insert(0, name)
+        account.state(["readonly"])
+        account.grid(row=0, column=1, sticky="ew", padx=(8, 0))
+        ttk.Label(frame, text="密碼").grid(row=1, column=0, sticky="w", pady=4)
+        password = ttk.Entry(frame, width=32, show="*")
+        password.insert(0, self.accounts[name])
+        password.state(["readonly"])
+        password.grid(row=1, column=1, sticky="ew", padx=(8, 0))
+        visible = tk.BooleanVar(master=dialog, value=False)
+        ttk.Checkbutton(frame, text="顯示密碼", variable=visible,
+                        command=lambda: password.configure(show="" if visible.get() else "*")).grid(
+                            row=2, column=1, sticky="w", padx=(8, 0), pady=4)
+        ttk.Button(frame, text="關閉", command=dialog.destroy).grid(row=3, column=1, sticky="e", pady=(8, 0))
+        dialog.grab_set()
 
     def save(self):
         name, password = self.account.get().strip(), self.password.get()
