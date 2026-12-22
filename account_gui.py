@@ -21,7 +21,7 @@ BUILTIN_SCRIPTS = ("公告週知_要輸入pin", "公告週知", "送歸存檔_�
 class App:
     def __init__(self, root):
         self.root = root
-        self.root.title("公文小幫手：帳號登入")
+        self.root.title(f"公文小幫手 v{update_check.VERSION}：帳號登入")
         self.root.iconbitmap(str(RESOURCE_DIR / "assets" / "docpilot.ico"))
         self.root.resizable(False, False)
         self.driver = None
@@ -73,9 +73,13 @@ class App:
                 self.counts[label] = count
             else:
                 button.configure(command=method)
+        ttk.Label(actions, text="公告週知內容").grid(row=7, column=0, sticky="w", pady=(8, 2))
+        self.announcement_text = ttk.Entry(actions, width=28)
+        self.announcement_text.insert(0, "擬公告週知。")
+        self.announcement_text.grid(row=8, column=0, columnspan=3, sticky="ew", pady=(0, 5))
         self.pin_checkbox = ttk.Checkbutton(actions, text="已輸入 PIN", variable=self.pin_entered)
-        self.pin_checkbox.grid(row=7, column=0, sticky="w", pady=2)
-        ttk.Button(actions, text="腳本編輯／錄製", command=self.open_editor).grid(row=8, column=0, sticky="ew", pady=5)
+        self.pin_checkbox.grid(row=9, column=0, sticky="w", pady=2)
+        ttk.Button(actions, text="腳本編輯／錄製", command=self.open_editor).grid(row=10, column=0, sticky="ew", pady=5)
         self.editor = None
         self.record_stop = threading.Event()
         self.refresh()
@@ -263,6 +267,12 @@ class App:
             first = (script_engine.FOLDER / (name + "_要輸入pin.script")).read_text(encoding="utf-8-sig") if use_first else None
             remaining = count - (1 if use_first else 0)
             later = (script_engine.FOLDER / (name + ".script")).read_text(encoding="utf-8-sig") if remaining else None
+            if name == "公告週知":
+                text = self.announcement_text.get()
+                if not text.strip():
+                    raise ValueError("請輸入公告週知內容。")
+                first = script_engine.set_announcement_text(first, text) if first is not None else None
+                later = script_engine.set_announcement_text(later, text) if later is not None else None
             for content in (first, later):
                 if content is not None:
                     script_engine.parse_script(content)
@@ -285,7 +295,7 @@ class App:
             self.editor.lift()
             return
         self.editor = tk.Toplevel(self.root)
-        self.editor.title("腳本編輯／錄製")
+        self.editor.title(f"腳本編輯／錄製 v{update_check.VERSION}")
         self.script_name = ttk.Combobox(self.editor, values=BUILTIN_SCRIPTS, state="readonly")
         self.script_name.set("公告週知_要輸入pin")
         self.script_name.pack(fill="x", padx=8, pady=5)

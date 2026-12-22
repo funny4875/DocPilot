@@ -4,7 +4,7 @@
 {"name": "", "action": "click", "xpath": "/html[1]/body[1]/div[1]/div[1]/div[10]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/table[1]/tbody[1]/tr[2]/td[3]/div[1]", "timeout": 5}
 {"name": "", "action": "click", "xpath": "/html[1]/body[1]/div[1]/div[1]/div[10]/div[1]/div[1]/div[2]/div[2]/button[1]", "timeout": 5}
 {"name": "", "action": "click", "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/div[2]/div[1]/div[3]/div[1]/div[2]/div[1]/div[1]/div[1]/div[4]/div[1]/div[2]/div[1]/div[2]", "timeout": 5}
-{"name": "", "action": "paste", "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/div[2]/div[1]/div[3]/div[1]/div[2]/div[1]/div[1]/div[1]/div[4]/div[1]/div[2]/div[1]/div[2]", "value": "擬公告週知。", "timeout": 5}
+{"name": "", "action": "paste", "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[2]/div[2]/div[1]/div[3]/div[1]/div[2]/div[1]/div[1]/div[1]/div[4]/div[1]/div[2]/div[1]/div[2]", "value": "${ANNOUNCEMENT}", "timeout": 5}
 {"name": "", "action": "click", "xpath": "//*[@id=\"檔號\"]", "timeout": 5}
 {"name": "", "action": "click", "xpath": "/html[1]/body[1]/div[1]/div[1]/div[10]/div[1]/div[1]/div[2]/div[2]/table[1]/tbody[1]/tr[3]/td[2]/div[1]", "timeout": 5}
 {"name": "", "action": "click", "xpath": "/html[1]/body[1]/div[1]/div[1]/div[10]/div[1]/div[1]/div[2]/div[3]/button[1]", "timeout": 5}

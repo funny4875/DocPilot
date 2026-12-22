@@ -97,6 +97,20 @@ def parse_script(content):
     return steps
 
 
+def set_announcement_text(content, text):
+    """Substitute only announcement text steps, preserving scripts on disk."""
+    replacements = 0
+    lines = content.splitlines()
+    for number, step in parse_script(content):
+        if step["action"] in ("paste", "send_keys") and step.get("value") in ("擬公告週知。", "${ANNOUNCEMENT}"):
+            step["value"] = text
+            lines[number - 1] = json.dumps(step, ensure_ascii=False)
+            replacements += 1
+    if not replacements:
+        raise ValueError("公告週知腳本找不到內容欄位；請在貼上或輸入步驟的 value 填入 ${ANNOUNCEMENT}。")
+    return "\n".join(lines)
+
+
 def run_script(driver, content, count=1, pin=None, timeout=15, progress=None, start_cycle=1):
     steps = parse_script(content)
     if any(s.get('value') == '${PIN}' for _, s in steps) and pin is None:

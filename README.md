@@ -1,4 +1,4 @@
-# DocPilot 公文小幫手
+# DocPilot 公文小幫手（v1.1.4）
 
 <img src="assets/docpilot.png" width="120" alt="DocPilot 圖示">
 
@@ -19,6 +19,8 @@
 登入曾經實際驗證；新增的公文操作與腳本功能仍需在正式網站確認。電腦需有 Chrome，以及含 Selenium、ddddocr、pywin32 的 Python；啟動器優先使用資料夾內 `.venv`，其次使用 Thonny Python。
 
 ## 公文操作與腳本
+
+「公告週知內容」可在執行前修改，預設為「擬公告週知。」；同一次執行的每輪都會使用該內容。舊腳本中的預設文字與新腳本的 `${ANNOUNCEMENT}` 均會自動替換，不會改寫已儲存的腳本。自訂腳本如需使用此功能，請在貼上或輸入步驟的 `value` 設為 `${ANNOUNCEMENT}`。
 
 選擇其他已儲存帳號並按「登入」時，程式會先關閉目前由本程式開啟的 Chrome，再開啟新的登入工作階段；切換後「已輸入 PIN」狀態會重設。
 

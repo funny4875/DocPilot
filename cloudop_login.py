@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 import ddddocr
 ocr_engine = ddddocr.DdddOcr(show_ad=False)
-from selenium import webdriver
+from selenium.webdriver.chrome.webdriver import WebDriver as ChromeWebDriver
 from selenium.common.exceptions import (
     NoAlertPresentException, UnexpectedAlertPresentException,
     StaleElementReferenceException, ElementClickInterceptedException,
@@ -281,7 +281,7 @@ def login(credentials, timeout=20, image_xpath=None, submit_xpath=None, allow_lo
         raise ValueError("請先選擇有效的帳號與密碼。")
     rotate_previous_screenshots()
     # 由 Selenium Manager 依本機 Chrome 版本取得相符的 ChromeDriver。
-    driver = webdriver.Chrome()
+    driver = ChromeWebDriver()
     try:
         driver.maximize_window()
         if allow_local_network:

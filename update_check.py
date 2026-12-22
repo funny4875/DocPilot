@@ -3,7 +3,7 @@ import json
 import re
 from urllib.request import Request, urlopen
 
-VERSION = "1.1.1"
+VERSION = "1.1.4"
 RELEASE_API = "https://api.github.com/repos/funny4875/DocPilot/releases/latest"
 RELEASE_PAGE = "https://github.com/funny4875/DocPilot/releases/latest"
 
