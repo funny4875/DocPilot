@@ -311,6 +311,21 @@ def login(credentials, timeout=20, image_xpath=None, submit_xpath=None, allow_lo
                 driver.refresh()
                 close_startup_notices(driver)
         return driver
+    except ElementClickInterceptedException as exc:
+        # 網站彈窗可能在填寫欄位時才出現；保留提示內容供使用者判斷，
+        # 不要將可能是登入錯誤或確認事項的視窗當成公告直接關閉。
+        try:
+            dialogs = driver.find_elements(
+                By.XPATH,
+                '//*[@role="dialog" or @role="alertdialog" or '
+                'contains(concat(" ", normalize-space(@class), " "), " modal ")]',
+            )
+            messages = [dialog.text.strip() for dialog in dialogs if dialog.is_displayed() and dialog.text.strip()]
+        finally:
+            driver.quit()
+        if messages:
+            raise RuntimeError(f"網站彈出視窗阻擋登入：{messages[-1][:500]}") from exc
+        raise
     except Exception:
         driver.quit()
         raise

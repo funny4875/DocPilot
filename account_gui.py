@@ -119,6 +119,9 @@ class App:
         if not name or not password:
             messagebox.showerror("資料不足", "請輸入帳號和密碼。")
             return
+        if any(ord(char) < 32 or ord(char) == 127 for char in password):
+            messagebox.showerror("密碼格式錯誤", "密碼含有換行或其他控制字元，請重新輸入後儲存。")
+            return
         original = self.choice.get()
         updated = dict(self.accounts)
         if original and original != name:
@@ -150,6 +153,9 @@ class App:
         name = self.choice.get()
         if self.busy or name not in self.accounts:
             self.status.set("請先選擇已儲存的帳號。")
+            return
+        if any(ord(char) < 32 or ord(char) == 127 for char in self.accounts[name]):
+            self.status.set("已儲存的密碼含有換行或其他控制字元；請重新輸入密碼，按「新增／更新」後再登入。")
             return
         previous_driver = self.driver
         self.driver = None
