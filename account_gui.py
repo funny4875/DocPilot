@@ -5,7 +5,8 @@ from tkinter import messagebox, ttk, simpledialog
 import json
 import re
 import time
-import webbrowser
+import subprocess
+import os
 import update_check
 import enterFirstDoc
 import script_engine
@@ -100,8 +101,39 @@ class App:
             pass
 
     def show_update(self, latest):
-        if messagebox.askyesno("發現新版本", f"目前版本：{update_check.VERSION}\n最新版本：{latest}\n\n要開啟下載頁面嗎？", parent=self.root):
-            webbrowser.open(update_check.RELEASE_PAGE)
+        if messagebox.askyesno("發現新版本", f"目前版本：{update_check.VERSION}\n最新版本：{latest['tag']}\n\n是否下載並安裝？安裝前會關閉程式。", parent=self.root):
+            self.status.set("正在下載更新，請稍候…")
+            threading.Thread(target=self.download_update, args=(latest,), daemon=True).start()
+
+    def download_update(self, latest):
+        try:
+            installer = update_check.download_update(latest)
+        except Exception as exc:
+            self.root.after(0, self.update_failed, str(exc))
+            return
+        self.root.after(0, self.install_update, installer)
+
+    def update_failed(self, error):
+        self.status.set("更新下載失敗。")
+        messagebox.showerror("更新失敗", error, parent=self.root)
+
+    def install_update(self, installer):
+        if self.busy:
+            self.status.set("更新已下載；請完成目前工作後重新啟動程式更新。")
+            return
+        if self.editor and self.editor.winfo_exists() and not self.confirm_discard():
+            self.status.set("已取消安裝更新。")
+            return
+        try:
+            if self.driver:
+                self.driver.quit()
+                self.driver = None
+            msiexec = os.path.join(os.environ["SystemRoot"], "System32", "msiexec.exe")
+            subprocess.Popen([msiexec, "/i", str(installer), "/passive", "/norestart"])
+        except Exception as exc:
+            self.update_failed(str(exc))
+            return
+        self.root.destroy()
 
     def refresh(self, selected=""):
         self.choice["values"] = sorted(self.accounts)

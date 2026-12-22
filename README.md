@@ -1,10 +1,10 @@
-# DocPilot 公文小幫手（v1.1.4）
+# DocPilot 公文小幫手（v1.1.5）
 
 <img src="assets/docpilot.png" width="120" alt="DocPilot 圖示">
 
 ## Windows 安裝
 
-下載 [最新版本 MSI 安裝檔](https://github.com/funny4875/DocPilot/releases/latest)，執行後可從開始功能表或桌面啟動。安裝版內含 Python 執行環境，仍需安裝 Google Chrome。程式每次啟動時會在背景檢查 GitHub 最新正式版本；有新版時可選擇開啟下載頁面，網路無法連線不影響使用。帳密、腳本與截圖存於 `%LOCALAPPDATA%\DocPilot`；解除安裝不會刪除這些使用者資料。既有來源碼版本資料不會自動移轉。
+下載 [最新版本 MSI 安裝檔](https://github.com/funny4875/DocPilot/releases/latest)，執行後可從開始功能表或桌面啟動。安裝版內含 Python 執行環境，仍需安裝 Google Chrome。程式每次啟動時會在背景檢查 GitHub 最新正式版本；發現新版時會詢問是否下載並自動安裝，確認後程式將在安裝前關閉，網路無法連線不影響使用。帳密、腳本與截圖存於 `%LOCALAPPDATA%\DocPilot`；解除安裝不會刪除這些使用者資料。既有來源碼版本資料不會自動移轉。
 
 ## 免安裝版
 
